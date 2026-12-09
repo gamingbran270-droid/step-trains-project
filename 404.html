@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ka">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 — გვერდი ვერ მოიძებნა | RailWay</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/main.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="index.html"
+          ><img src="images/logo.svg" alt="" width="42" height="42" /><span
+            >Rail<span class="logo-accent">Way</span></span
+          ></a
+        >
+        <button
+          class="burger"
+          type="button"
+          aria-label="მენიუს გახსნა"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="nav" id="site-nav" aria-label="მთავარი ნავიგაცია">
+          <button class="nav-close" type="button" aria-label="მენიუს დახურვა">
+            ×
+          </button>
+          <a href="index.html">მთავარი</a
+          ><a href="cart.html">ჩემი კალათა <span class="cart-count">0</span></a
+          ><a href="login.html">შესვლა</a>
+        </nav>
+        <div class="overlay"></div>
+      </div>
+    </header>
+    <main class="not-found container">
+      <div class="not-found-art">404</div>
+      <span class="section-kicker">მარშრუტი ვერ მოიძებნა</span>
+      <h1>ეს გვერდი ჯერ არ არსებობს.</h1>
+      <p>
+        შესაძლოა მისამართი არასწორადაა მითითებული ან გვერდი გადაადგილებულია.
+      </p>
+      <a class="btn btn-primary" href="index.html">მთავარზე დაბრუნება</a>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <a class="logo footer-logo" href="index.html"
+          ><img src="images/logo.svg" alt="" width="36" height="36" /><span
+            >Rail<span class="logo-accent">Way</span></span
+          ></a
+        >
+        <p>მგზავრობა იწყება კარგი დაგეგმვით.</p>
+        <div class="footer-links">
+          <a href="index.html">მთავარი</a><a href="cart.html">კალათა</a
+          ><a href="login.html">შესვლა</a>
+        </div>
+        <small>© 2026 RailWay · სასწავლო პროექტი</small>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ka">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ჩემი კალათა | RailWay</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/main.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="index.html"
+          ><img src="images/logo.svg" alt="" width="42" height="42" /><span
+            >Rail<span class="logo-accent">Way</span></span
+          ></a
+        >
+        <button
+          class="burger"
+          type="button"
+          aria-label="მენიუს გახსნა"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="nav" id="site-nav" aria-label="მთავარი ნავიგაცია">
+          <button class="nav-close" type="button" aria-label="მენიუს დახურვა">
+            ×
+          </button>
+          <a href="index.html">მთავარი</a
+          ><a class="active" href="cart.html"
+            >ჩემი კალათა <span class="cart-count">0</span></a
+          ><a href="login.html">შესვლა</a>
+        </nav>
+        <div class="overlay"></div>
+      </div>
+    </header>
+    <main class="inner-page container">
+      <div class="page-intro">
+        <span class="section-kicker">შენი არჩევანი</span>
+        <h1>ჩემი კალათა</h1>
+        <p>აქ ნახავ შენ მიერ შენახულ რეისებს.</p>
+      </div>
+      <section class="cart-layout">
+        <div class="cart-main">
+          <div class="cart-list" id="cart-list"></div>
+          <div class="empty-cart" id="empty-cart">
+            <div class="empty-icon">🧳</div>
+            <h2>კალათა ჯერ ცარიელია</h2>
+            <p>მოძებნე რეისი მთავარ გვერდზე და დაამატე სასურველი მგზავრობა.</p>
+            <a class="btn btn-primary" href="index.html">რეისების ნახვა</a>
+          </div>
+        </div>
+        <aside class="summary-card">
+          <h2>შეჯამება</h2>
+          <div class="summary-row">
+            <span>რეისები</span><strong id="cart-total-count">0</strong>
+          </div>
+          <div class="summary-row total-row">
+            <span>სულ</span><strong id="cart-total-price">0.00 ₾</strong>
+          </div>
+          <button
+            class="btn btn-primary btn-full"
+            id="continue-booking"
+            type="button"
+            disabled
+          >
+            გაგრძელება
+          </button>
+          <p class="summary-note">
+            ეს სასწავლო ვერსია კალათას ინახავს ამ ბრაუზერში. რეალური ბილეთის
+            გაფორმება API-ის შესაბამისი დაჯავშნის ეტაპის დამატებას მოითხოვს.
+          </p>
+        </aside>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <a class="logo footer-logo" href="index.html"
+          ><img src="images/logo.svg" alt="" width="36" height="36" /><span
+            >Rail<span class="logo-accent">Way</span></span
+          ></a
+        >
+        <p>მგზავრობა იწყება კარგი დაგეგმვით.</p>
+        <div class="footer-links">
+          <a href="index.html">მთავარი</a><a href="cart.html">კალათა</a
+          ><a href="login.html">შესვლა</a>
+        </div>
+        <small>© 2026 RailWay · სასწავლო პროექტი</small>
+      </div>
+    </footer>
+  </body>
+</html>

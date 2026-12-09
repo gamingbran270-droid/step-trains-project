@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ka">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="მოძებნე მატარებლის რეისები და დაგეგმე მგზავრობა საქართველოს მასშტაბით."
+    />
+    <title>RailWay — მატარებლის ბილეთები</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/main.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="index.html" aria-label="RailWay მთავარი">
+          <img src="images/logo.svg" alt="" width="42" height="42" />
+          <span>Rail<span class="logo-accent">Way</span></span>
+        </a>
+        <button
+          class="burger"
+          type="button"
+          aria-label="მენიუს გახსნა"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="nav" id="site-nav" aria-label="მთავარი ნავიგაცია">
+          <button class="nav-close" type="button" aria-label="მენიუს დახურვა">
+            ×
+          </button>
+          <a class="active" href="index.html">მთავარი</a>
+          <a href="cart.html">ჩემი კალათა <span class="cart-count">0</span></a>
+          <a href="login.html">შესვლა</a>
+        </nav>
+        <div class="overlay"></div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-content">
+          <span class="eyebrow"
+            ><span class="eyebrow-dot"></span> იმოგზაურე მარტივად</span
+          >
+          <h1>
+            შენი შემდეგი<br /><span class="gradient-text"
+              >მოგზაურობა იწყება აქ.</span
+            >
+          </h1>
+          <p class="hero-copy">
+            იპოვე სასურველი მატარებელი, შეარჩიე მიმართულება და დაგეგმე მგზავრობა
+            რამდენიმე მარტივ ნაბიჯში.
+          </p>
+
+          <form class="search-panel" id="search-form">
+            <label class="field">
+              <span>საიდან</span>
+              <input
+                id="from-station"
+                name="from"
+                list="station-list"
+                placeholder="მაგ. თბილისი"
+                required
+              />
+            </label>
+            <span class="route-swap" aria-hidden="true">⇄</span>
+            <label class="field">
+              <span>სად</span>
+              <input
+                id="to-station"
+                name="to"
+                list="station-list"
+                placeholder="მაგ. ბათუმი"
+                required
+              />
+            </label>
+            <datalist id="station-list"></datalist>
+            <label class="field date-field">
+              <span>გამგზავრების თარიღი</span>
+              <input id="travel-date" name="date" type="date" required />
+            </label>
+            <button class="btn btn-primary search-btn" type="submit">
+              რეისების ძებნა <span>→</span>
+            </button>
+          </form>
+          <p class="search-hint" id="search-message" aria-live="polite">
+            აირჩიე მიმართულება და თარიღი რეისების სანახავად.
+          </p>
+        </div>
+        <div class="hero-decoration decor-one"></div>
+        <div class="hero-decoration decor-two"></div>
+      </section>
+
+      <section class="section container" id="results-section">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">მატარებლები</span>
+            <h2 id="results-title">პოპულარული რეისები</h2>
+          </div>
+          <span class="live-label"><span></span> API მონაცემები</span>
+        </div>
+
+        <div class="train-grid" id="train-list">
+          <!-- ერთი ბარათი ხელით არის აწყობილი; შემდეგი რეისები JS-ით დაემატება API-დან. -->
+          <article class="train-card sample-card">
+            <div class="train-card-top">
+              <span class="train-type">სწრაფი მატარებელი</span>
+              <span class="train-number">№ 801</span>
+            </div>
+            <div class="train-route">
+              <div><strong>თბილისი</strong><span>გასვლა</span><b>08:00</b></div>
+              <div class="route-line"><span>●</span><i></i><span>●</span></div>
+              <div class="route-destination">
+                <strong>ბათუმი</strong><span>ჩასვლა</span><b>13:20</b>
+              </div>
+            </div>
+            <div class="train-card-bottom">
+              <div>
+                <small>საილუსტრაციო ფასი</small><strong>35.00 ₾</strong>
+              </div>
+              <button class="btn btn-outline sample-add" type="button">
+                დამატება
+              </button>
+            </div>
+            <p class="sample-note">
+              საჩვენებელი ბარათი — რეალური რეისები ძიების შემდეგ გამოჩნდება.
+            </p>
+          </article>
+          <div class="empty-state" id="empty-state">
+            <div class="empty-icon">🚆</div>
+            <h3>მზად ხარ გზისთვის?</h3>
+            <p>შეავსე ძიების ფორმა და აქ გამოჩნდება ხელმისაწვდომი რეისები.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="benefits">
+        <div class="container benefit-grid">
+          <article class="benefit">
+            <span class="benefit-icon">⌁</span>
+            <div>
+              <h3>მარტივი ძიება</h3>
+              <p>მოძებნე რეისი სასურველი მიმართულებით.</p>
+            </div>
+          </article>
+          <article class="benefit">
+            <span class="benefit-icon">▣</span>
+            <div>
+              <h3>მოსახერხებელი დაგეგმვა</h3>
+              <p>შეინახე არჩეული რეისები კალათაში.</p>
+            </div>
+          </article>
+          <article class="benefit">
+            <span class="benefit-icon">↗</span>
+            <div>
+              <h3>სწრაფი წვდომა</h3>
+              <p>ყველა საჭირო გვერდი ერთ სივრცეში.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <a class="logo footer-logo" href="index.html"
+          ><img src="images/logo.svg" alt="" width="36" height="36" /><span
+            >Rail<span class="logo-accent">Way</span></span
+          ></a
+        >
+        <p>მგზავრობა იწყება კარგი დაგეგმვით.</p>
+        <div class="footer-links">
+          <a href="index.html">მთავარი</a><a href="cart.html">კალათა</a
+          ><a href="login.html">შესვლა</a>
+        </div>
+        <small>© 2026 RailWay · სასწავლო პროექტი</small>
+      </div>
+    </footer>
+  </body>
+</html>
